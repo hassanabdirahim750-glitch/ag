@@ -1,119 +1,152 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/blue"
+    android:background="#F0F2F5"
+    android:fitsSystemWindows="true"
     tools:context=".Chat">
 
-    <!-- Header -->
+    <!-- MODERN HEADER -->
     <LinearLayout
+        android:id="@+id/chatHeader"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="#534AB7"
-        android:padding="14dp"
-        android:gravity="center_vertical">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Chat Platform"
-            android:textColor="#EEEDFE"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
-
-        <ImageView
-            android:id="@+id/btnContacts"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@drawable/circle_avatar_bg"
-            android:src="@drawable/contact"
-            android:padding="8dp"
-            />
-    </LinearLayout>
-
-    <!-- Status avatars -->
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="?attr/actionBarSize"
         android:background="#FFFFFF"
-        android:paddingTop="10dp"
-        android:paddingBottom="6dp">
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/lapaz"
+            app:shapeAppearanceOverlay="@style/CircleImageStyle" />
 
         <LinearLayout
-            android:id="@+id/statusContainer"
-            android:orientation="horizontal"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:gravity="center_vertical"/>
-    </HorizontalScrollView>
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-    <!-- Post Status button -->
-    <Button
-        android:id="@+id/btnStatus"
-        android:text="+ Post Status"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="4dp"
-        android:backgroundTint="#EEEDFE"
-        android:textColor="#3C3489"
-        android:textSize="13sp"
-        android:textStyle="bold"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Agriculture Community"
+                android:textColor="#1C1E21"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-    <!-- Messages list -->
+            <TextView
+                android:id="@+id/tvTypingIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="typing..."
+                android:textColor="#4CAF50"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_more"
+            app:tint="#1C1E21" />
+    </LinearLayout>
+
+    <!-- MESSAGES LIST -->
     <ListView
         android:id="@+id/listView"
         android:layout_width="match_parent"
-        android:layout_height="488dp"
-        android:background="@color/green"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/chatInputArea"
+        android:layout_below="@id/chatHeader"
+        android:layout_marginBottom="450dp"
         android:divider="@null"
-        android:padding="12dp" />
+        android:padding="8dp"
+        android:stackFromBottom="true"
+        android:transcriptMode="alwaysScroll" />
 
-    <!-- Message input bar -->
+    <!-- MODERN INPUT AREA -->
     <LinearLayout
+        android:id="@+id/chatInputArea"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:layout_above="@id/chatBottomNavigation"
         android:background="#FFFFFF"
-        android:padding="10dp"
-        android:gravity="center_vertical"
-        android:elevation="4dp">
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="8dp">
 
-        <EditText
-            android:id="@+id/etMessage"
-            android:layout_width="0dp"
+        <HorizontalScrollView
+            android:id="@+id/suggestionsScroll"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="Type a message..."
-            android:textColor="#2C2C2A"
-            android:textSize="14sp"
-            android:inputType="text"
-            android:imeOptions="actionSend"
-            android:maxLines="4"
-            android:background="@drawable/input_bg"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
-            android:paddingTop="9dp"
-            android:paddingBottom="9dp"/>
+            android:layout_marginBottom="8dp"
+            android:scrollbars="none">
 
-        <ImageButton
-            android:id="@+id/btnSend"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/circle_send_bg"
-            android:src="@drawable/circle_send_bg"
-            android:padding="10dp"/>
+            <LinearLayout
+                android:id="@+id/suggestionsContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btngallery1"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_camera"
+                app:tint="#4CAF50" />
+
+            <EditText
+                android:id="@+id/etMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/chat_input_field_bg"
+                android:hint="Type an agri-question..."
+                android:textColor="#000000"
+                android:textColorHint="#666666"
+                android:imeOptions="actionSend"
+                android:inputType="textShortMessage|textAutoCorrect|textCapSentences"
+                android:maxLines="4"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="10dp"
+                android:textSize="14sp" />
+
+            <ImageButton
+                android:id="@+id/btnVoice"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_btn_speak_now"
+                app:tint="#4CAF50" />
+        </LinearLayout>
     </LinearLayout>
 
-</LinearLayout>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/chatBottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@android:color/black"
+        app:itemIconTint="@android:color/white"
+        app:itemTextColor="@android:color/white"
+        app:menu="@menu/bottom_nav_menu" />
+
+</RelativeLayout>

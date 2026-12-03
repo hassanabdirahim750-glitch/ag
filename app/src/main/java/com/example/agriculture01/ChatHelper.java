@@ -17,9 +17,11 @@ public class ChatHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        // Add this inside onCreate()
         db.execSQL("CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT, message TEXT)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS status(id INTEGER PRIMARY KEY AUTOINCREMENT, image TEXT)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS status(" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "file TEXT, " +
+                "type TEXT)");
     }
 
     @Override
@@ -45,12 +47,23 @@ public class ChatHelper extends SQLiteOpenHelper {
         return db.rawQuery("SELECT * FROM messages", null);
     }
 
+    // Clear all messages
+    public void clearMessages() {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete("messages", null, null);
+    }
 
-    public boolean insertStatus(String imagePath) {
+    // Delete single message
+    public void deleteMessage(String msg) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete("messages", "message=?", new String[]{msg});
+    }
+
+    public boolean insertStatus(String filePath, String type) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
-        values.put("image", imagePath);
-
+        values.put("file", filePath);
+        values.put("type", type); // "image" or "video"
         long result = db.insert("status", null, values);
         return result != -1;
     }
@@ -59,5 +72,4 @@ public class ChatHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         return db.rawQuery("SELECT * FROM status", null);
     }
-
 }

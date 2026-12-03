@@ -8,15 +8,22 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Home">
+
     <EditText
         android:layout_marginTop="20dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:id="@+id/edEmail"
         android:hint="Enter Email"
-        android:inputType="textEmailAddress"
+        android:inputType="textEmailAddress" />
 
-        />
+    <!-- PHONE NUMBER FIELD -->
+    <EditText
+        android:id="@+id/edPhone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Phone Number"
+        android:inputType="phone" />
 
     <EditText
         android:id="@+id/password"
@@ -24,6 +31,7 @@
         android:layout_height="wrap_content"
         android:hint="Enter password"
         android:inputType="textPassword" />
+
     <Button
         android:id="@+id/btnRegister1"
         android:layout_width="match_parent"

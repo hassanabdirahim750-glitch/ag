@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Agriculture01"
+rootProject.name = "AgriTech"
 include(":app")
  

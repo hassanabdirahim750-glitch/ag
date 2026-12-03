@@ -1,8 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
-    <color name="blue">#3F51B5</color>
-    <color name="green">#4CAF50</color>
-    <color name="white">#FFFFFFFF</color>\
-    <color name="yelolow">#FFFFFFFF</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Warm Light Palette -->
+    <color name="primary">#8D4E00</color>
+    <color name="onPrimary">#FFFFFF</color>
+    <color name="primaryContainer">#FFDBC9</color>
+    <color name="onPrimaryContainer">#2D1600</color>
+
+    <color name="secondary">#755846</color>
+    <color name="onSecondary">#FFFFFF</color>
+    <color name="secondaryContainer">#FFDBC9</color>
+    <color name="onSecondaryContainer">#2B1709</color>
+
+    <color name="tertiary">#606134</color>
+    <color name="onTertiary">#FFFFFF</color>
+    <color name="tertiaryContainer">#E6E6AD</color>
+    <color name="onTertiaryContainer">#1C1D00</color>
+
+    <color name="background">#FFFBFF</color>
+    <color name="onBackground">#201A17</color>
+    <color name="surface">#FFFBFF</color>
+    <color name="onSurface">#201A17</color>
+
+    <!-- Warm Dark Palette -->
+    <color name="primaryDark">#FFB77C</color>
+    <color name="onPrimaryDark">#4D2700</color>
+    <color name="primaryContainerDark">#6D3A00</color>
+    <color name="onPrimaryContainerDark">#FFDBC9</color>
+
+    <color name="secondaryDark">#E5BFA9</color>
+    <color name="onSecondaryDark">#422B1B</color>
+    <color name="secondaryContainerDark">#5B4130</color>
+    <color name="onSecondaryContainerDark">#FFDBC9</color>
+
+    <color name="tertiaryDark">#C9CA93</color>
+    <color name="onTertiaryDark">#32320A</color>
+    <color name="tertiaryContainerDark">#48491E</color>
+    <color name="onTertiaryContainerDark">#E6E6AD</color>
+
+    <color name="backgroundDark">#201A17</color>
+    <color name="onBackgroundDark">#EDE0DB</color>
+    <color name="surfaceDark">#201A17</color>
+    <color name="onSurfaceDark">#EDE0DB</color>
+
+    <!-- Legacy compatibility (warmer versions) -->
+    <color name="blue">#5C5DBB</color> 
+    <color name="green">#6E7E3C</color>
+    <color name="yelolow">#FFB300</color>
 </resources>
